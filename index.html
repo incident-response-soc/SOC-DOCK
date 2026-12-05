@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Strict CSP: only our own scripts/styles, no network calls, no forms, no plugins -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SOC Desk</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="tools.js" defer></script>
+  <script src="ioc.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true">◆</span> SOC Desk</div>
+    <p class="tag">Static page · no API keys · nothing leaves your browser until you click a lookup</p>
+  </header>
+
+  <main class="layout">
+    <section class="work" aria-label="Investigation">
+      <form id="searchForm" class="card search" autocomplete="off">
+        <label for="q" class="label">Indicators</label>
+        <textarea id="q" rows="4" spellcheck="false" placeholder="Paste an IP, domain, URL, hash, email or CVE — or a whole alert, log line or email header. Defanged input (hxxp, [.]) is fine."></textarea>
+        <div class="row">
+          <button type="submit" class="primary">Analyze</button>
+          <button type="button" id="clearBtn">Clear</button>
+          <button type="button" id="copyAllBtn" disabled>Copy IOCs (defanged)</button>
+          <span class="hint">Ctrl + Enter</span>
+        </div>
+      </form>
+
+      <div id="summary" class="summary" aria-live="polite"></div>
+      <div id="results"></div>
+
+      <details class="card quick">
+        <summary>Upload sandboxes &amp; utilities</summary>
+        <p class="warn">Public sandboxes publish what you submit. Never upload confidential documents or internal files without approval.</p>
+        <div id="quickLinks" class="quick-grid"></div>
+      </details>
+    </section>
+
+    <aside class="case" aria-label="Case">
+      <div class="card">
+        <h2>Case</h2>
+        <div class="grid2">
+          <label>Ticket / case ID<input id="caseId" type="text" maxlength="64" placeholder="INC-1234"></label>
+          <label>Severity
+            <select id="severity"><option>—</option><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select>
+          </label>
+          <label>Verdict
+            <select id="verdict"><option>Open</option><option>True positive</option><option>False positive</option><option>Benign / expected</option><option>Escalated</option></select>
+          </label>
+          <label>TLP
+            <select id="tlp"><option>TLP:AMBER</option><option>TLP:AMBER+STRICT</option><option>TLP:GREEN</option><option>TLP:CLEAR</option><option>TLP:RED</option></select>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Workflow</h2>
+        <ol id="workflow" class="workflow"></ol>
+      </div>
+
+      <div class="card">
+        <h2>Notes</h2>
+        <textarea id="notes" rows="7" placeholder="Findings, timeline, actions taken…"></textarea>
+      </div>
+
+      <div class="card">
+        <h2>Lookup log <span id="logCount" class="count">0</span></h2>
+        <ul id="log" class="log"></ul>
+        <div class="row">
+          <button type="button" id="exportBtn" class="primary">Export case (.md)</button>
+          <button type="button" id="resetBtn">New case</button>
+        </div>
+        <p class="fine">Case data lives only in this tab's memory. Export before closing.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    Tip: add a browser search engine pointing to <code id="selfUrl"></code> to search from the address bar.<br>
+    Not affiliated with any of the services linked on this page.
+  </footer>
+</body>
+</html>
