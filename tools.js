@@ -92,6 +92,10 @@ window.SOC_QUICK_LINKS = Object.freeze([
   { name: 'Have I Been Pwned', url: 'https://haveibeenpwned.com/' },
   { name: 'MITRE ATT&CK',      url: 'https://attack.mitre.org/' },
   { name: 'CISA KEV catalog',  url: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog' },
+  { name: 'PhishTool',       url: 'https://www.phishtool.com/' },
+  { name: 'Talos Intelligence', url: 'https://talosintelligence.com/' },
+  { name: 'LOLBAS (living-off-the-land binaries)', url: 'https://lolbas-project.github.io/' },
+  { name: 'Explain Shell',   url: 'https://explainshell.com/' },
 ]);
 
 /* Default SOC playbook shown in the sidebar. */
