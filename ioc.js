@@ -24,7 +24,7 @@
 
   function refang(s) {
     return String(s)
-      .replace(/h[xX]{2}p(s?):\/\//g, 'http$1://')
+      .replace(/h[xX]{2}p(s?):\/\//gi, 'http$1://')
       .replace(/\s?(?:\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\))\s?/gi, '.')
       .replace(/\[:\]|\[:\/\/\]/g, (m) => (m === '[:]' ? ':' : '://'))
       .replace(/\[@\]|\[at\]|\(at\)/gi, '@');
