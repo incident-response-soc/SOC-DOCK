@@ -163,11 +163,13 @@
   }
 
   /* ---------- export ---------- */
+  // Indicator text is attacker-controlled: strip characters that could break out of Markdown code spans/tables.
+  const mdSafe = (s) => String(s).replace(/[`|\r\n]/g, ' ');
   function toMarkdown() {
     const v = (id) => $(id).value.trim();
     const now = new Date();
     const lines = [
-      `# Case ${v('#caseId') || '(no ID)'}`,
+      `# Case ${mdSafe(v('#caseId')) || '(no ID)'}`,
       '',
       `- **Exported:** ${now.toISOString()}`,
       `- **Severity:** ${v('#severity')}`,
@@ -181,10 +183,10 @@
       '',
       '| Type | Indicator | Internal |',
       '|---|---|---|',
-      ...state.iocs.map((i) => `| ${TYPE_LABEL[i.type]} | \`${defang(i.value, i.type).replace(/\|/g, '\\|')}\` | ${i.internal ? 'yes' : ''} |`),
+      ...state.iocs.map((i) => `| ${TYPE_LABEL[i.type]} | \`${mdSafe(defang(i.value, i.type))}\` | ${i.internal ? 'yes' : ''} |`),
       '',
       '## Lookups performed',
-      ...(state.log.length ? state.log.map((e) => `- ${e.time.toISOString()} — ${e.tool} — \`${defang(e.value, e.type)}\``) : ['- none']),
+      ...(state.log.length ? state.log.map((e) => `- ${e.time.toISOString()} — ${e.tool} — \`${mdSafe(defang(e.value, e.type))}\``) : ['- none']),
       '',
       '## Notes',
       '',
