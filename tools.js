@@ -17,7 +17,7 @@ window.SOC_TOOLS = Object.freeze([
   { name: 'Cisco Talos',     cat: 'Reputation',     types: ['ip', 'domain'], url: 'https://talosintelligence.com/reputation_center/lookup?search={q}' },
   { name: 'IBM X-Force',     cat: 'Threat intel',   types: ['ip'], url: 'https://exchange.xforce.ibmcloud.com/ip/{q}' },
   { name: 'Shodan',          cat: 'Infrastructure', types: ['ip'], url: 'https://www.shodan.io/host/{q}' },
-  { name: 'Censys',          cat: 'Infrastructure', types: ['ip'], url: 'https://search.censys.io/hosts/{q}' },
+  { name: 'Censys',          cat: 'Infrastructure', types: ['ip'], url: 'https://platform.censys.io/hosts/{q}' },
   { name: 'IPinfo',          cat: 'Infrastructure', types: ['ip'], url: 'https://ipinfo.io/{q}' },
   { name: 'Spur (VPN/proxy)',cat: 'Infrastructure', types: ['ip'], url: 'https://spur.us/context/{q}' },
   { name: 'HE BGP',          cat: 'Infrastructure', types: ['ip'], url: 'https://bgp.he.net/ip/{q}' },
@@ -43,7 +43,6 @@ window.SOC_TOOLS = Object.freeze([
   // ---------- abuse.ch & multi-type ----------
   { name: 'URLhaus',         cat: 'Threat intel',   types: ['domain', 'url', 'ip'], url: 'https://urlhaus.abuse.ch/browse.php?search={q}' },
   { name: 'ThreatFox',       cat: 'Threat intel',   types: ['ip', 'domain', 'url', 'hash'], url: 'https://threatfox.abuse.ch/browse.php?search=ioc%3A{q}' },
-  { name: 'Kaspersky OpenTIP', cat: 'Reputation',   types: ['ip', 'domain', 'url', 'hash'], url: 'https://opentip.kaspersky.com/{q}/' },
 
   // ---------- Hash ----------
   { name: 'VirusTotal',      cat: 'Reputation',     types: ['hash'], url: 'https://www.virustotal.com/gui/file/{q}' },
